@@ -1,5 +1,7 @@
 # viz.theadoc
 
+> **Archived on 2026-12-13.** A graph of questions and visualizations, no longer developed. theadoc was split up and made much smaller. The learning app lives on as [samlearns.org](https://github.com/koljapluemer/samlearns.org); the name theadoc now belongs to [theadoc](https://github.com/koljapluemer/theadoc), the exercise workshop for German teachers.
+
 A graph of questions and visualizations, each showing one insight. Static site built with Astro, one page per question and viz; React Flow for the graphs; every viz runs in its own sandboxed frame.
 
 ```sh
