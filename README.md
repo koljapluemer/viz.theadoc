@@ -5,7 +5,8 @@
 A graph of questions and visualizations, each showing one insight. Static site built with Astro, one page per question and viz; React Flow for the graphs; every viz runs in its own sandboxed frame.
 
 ```sh
-npm ci
+mise run setup   # Node, packages, .env, a Chrome check, and a first build with the pictures
+mise run previews [--all]   # build and take the pictures of the questions' graphs again
 npm run dev      # build the vizzes, serve with live reload
 npm run build    # check, then build the static site into dist/
 npm run preview  # serve dist/

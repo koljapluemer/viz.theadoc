@@ -8,6 +8,23 @@ node = "26"
 # Settings and secrets for the generator, such as the cloud API's key; see .env.example.
 _.file = ".env"
 
+[tasks.setup]
+description = "Install Node and the packages, start .env from .env.example, check headless Chrome, then build once so the index has its pictures"
+run = [
+  'mise install',
+  'npm ci',
+  'test -f .env || { cp .env.example .env; echo "Wrote .env from .env.example; fill in VIZ_CLOUD_KEY for the cloud drafts."; }',
+  '''node -e "import('./scripts/serve.mjs').then(m => m.launch()).then(b => b.close())" || { echo "No headless Chrome: install Google Chrome or set CHROME_PATH (in .env) to a Chrome or Chromium." >&2; exit 1; }''',
+  'npm run build',
+]
+
+[tasks.previews]
+description = "Build the site and take the pictures of the questions' graphs (public/previews/q/), for the index and link previews"
+usage = '''
+flag "--all" help="Take every picture again, not only those whose page or frames changed"
+'''
+run = 'if [ "${usage_all:-false}" = true ]; then rm -f .cache/previews.json; fi; npm run build'
+
 [tasks.dev]
 description = "Build the vizzes and serve the site with live reload, drafts viewer at /drafts/, and the MCP server for chats; joins a server already running"
 usage = '''
